@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evergreen Sauna | Wood-Fired Mobile Sauna &amp; Community Sessions — Snohomish County, WA</title>
+<meta name="description" content="Snohomish County's first mobile wood-fired sauna. Book a community session at The Landing in Index, WA, or reserve a private sauna for your home or event.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#182922;
+    --forest-2:#22392f;
+    --forest-3:#2c463a;
+    --cream:#f6f0e4;
+    --cream-2:#efe6d3;
+    --ember:#c1793f;
+    --gold:#cf9f4e;
+    --ink:#161512;
+    --line:rgba(255,255,255,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;line-height:1.1;}
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.18em;font-size:12.5px;font-weight:700;
+    color:var(--ember);margin-bottom:14px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--ember);display:inline-block;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:100px;
+    font-weight:600;font-size:15px;letter-spacing:.01em;transition:.25s ease;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--ember);color:#fff;}
+  .btn-primary:hover{background:#a8632f;transform:translateY(-2px);}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);}
+  .btn-dark{border-color:var(--forest);color:var(--forest);}
+  .btn-dark:hover{background:var(--forest);color:#fff;}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:20px 0;transition:.3s ease;
+  }
+  header.scrolled{background:rgba(24,41,34,.96);backdrop-filter:blur(8px);padding:14px 0;box-shadow:0 6px 24px rgba(0,0,0,.15);}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Fraunces',serif;font-size:21px;font-weight:600;letter-spacing:.02em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:34px;list-style:none;}
+  .nav-links a{color:#f1ece0;font-size:14.5px;font-weight:500;opacity:.9;transition:.2s;}
+  .nav-links a:hover{opacity:1;color:var(--gold);}
+  .nav-right{display:flex;align-items:center;gap:18px;}
+  .nav-phone{color:#fff;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:7px;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:24px;height:2px;background:#fff;display:block;}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;
+    background:linear-gradient(180deg, rgba(15,24,20,.35) 0%, rgba(12,20,16,.55) 55%, rgba(10,16,13,.88) 100%),
+      url('https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/0d4d4b7e-b7a1-44be-b154-970d51221742/IMG_8332.jpg?format=2500w') center/cover no-repeat;
+  }
+  .hero-inner{max-width:680px;padding-top:70px;}
+  .hero h1{font-size:clamp(38px,6vw,64px);margin-bottom:22px;letter-spacing:-.01em;}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p{font-size:18px;color:#e9e3d5;max-width:520px;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-badges{display:flex;gap:28px;margin-top:64px;flex-wrap:wrap;}
+  .hero-badge{border-left:2px solid var(--gold);padding-left:14px;}
+  .hero-badge b{display:block;font-family:'Fraunces',serif;font-size:22px;}
+  .hero-badge span{font-size:12.5px;color:#cfc9b8;text-transform:uppercase;letter-spacing:.08em;}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.75;text-align:center;}
+  .scroll-cue::after{content:"";display:block;width:1px;height:34px;background:#fff;margin:10px auto 0;opacity:.6;}
+
+  /* TRUST STRIP */
+  .trust{background:var(--forest);color:#fff;padding:16px 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trust-row{display:flex;gap:60px;white-space:nowrap;animation:marquee 22s linear infinite;width:max-content;}
+  .trust-row span{font-family:'Fraunces',serif;font-size:15px;letter-spacing:.04em;opacity:.85;}
+  .trust-row span::after{content:"◆";color:var(--gold);margin-left:60px;opacity:.7;}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  section{padding:110px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,4vw,44px);color:var(--forest);}
+  .section-head p{color:#4a453d;font-size:16.5px;margin-top:16px;}
+
+  /* ABOUT */
+  .about{background:var(--cream);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .about-imgs{position:relative;height:520px;}
+  .about-imgs img{position:absolute;border-radius:14px;box-shadow:0 20px 50px rgba(20,30,20,.25);object-fit:cover;}
+  .about-imgs .img1{width:72%;height:78%;top:0;left:0;z-index:2;}
+  .about-imgs .img2{width:58%;height:52%;bottom:0;right:0;z-index:1;border:6px solid var(--cream);}
+  .about-text p{color:#443f36;margin-bottom:18px;font-size:16.5px;}
+  .about-quote{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--forest);border-left:3px solid var(--ember);padding-left:20px;margin:26px 0;}
+
+  /* SERVICES */
+  .services{background:var(--forest);color:#fff;}
+  .services .section-head h2{color:#fff;}
+  .services .section-head p{color:#c9c3b3;}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .service-card{
+    background:var(--forest-2);border:1px solid var(--line);border-radius:16px;padding:34px 28px;transition:.25s;
+  }
+  .service-card:hover{transform:translateY(-6px);background:var(--forest-3);border-color:rgba(207,159,78,.5);}
+  .service-icon{width:46px;height:46px;border-radius:12px;background:rgba(207,159,78,.15);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:22px;}
+  .service-card h3{font-size:20px;margin-bottom:10px;color:#fff;}
+  .service-card p{color:#c9c3b3;font-size:14.5px;margin-bottom:16px;}
+  .service-card .price{color:var(--gold);font-weight:700;font-size:14.5px;}
+
+  /* FEATURE: Sauna on the River */
+  .feature{background:var(--cream-2);}
+  .feature-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;}
+  .feature-img{position:relative;border-radius:18px;overflow:hidden;height:480px;}
+  .feature-img img{width:100%;height:100%;object-fit:cover;}
+  .feature-pill{position:absolute;bottom:24px;left:24px;background:rgba(22,21,18,.72);backdrop-filter:blur(6px);color:#fff;padding:14px 20px;border-radius:12px;}
+  .feature-pill b{font-family:'Fraunces',serif;font-size:20px;display:block;}
+  .feature-pill span{font-size:12.5px;color:#e2dccb;}
+  .feature-list{list-style:none;margin:26px 0;}
+  .feature-list li{display:flex;gap:12px;margin-bottom:14px;font-size:15.5px;color:#3c372e;}
+  .feature-list li::before{content:"✓";color:var(--ember);font-weight:700;}
+  .feature-price{display:inline-block;background:var(--forest);color:#fff;padding:16px 26px;border-radius:14px;margin:10px 0 26px;}
+  .feature-price b{font-family:'Fraunces',serif;font-size:26px;display:block;}
+  .feature-price span{font-size:12.5px;color:#c9c3b3;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* RENTALS PRICING */
+  .rentals{background:var(--cream);}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .price-card{background:#fff;border:1px solid #e6dfcd;border-radius:18px;padding:38px 30px;position:relative;transition:.25s;}
+  .price-card:hover{box-shadow:0 24px 50px rgba(20,30,20,.12);transform:translateY(-6px);}
+  .price-card.featured{border:2px solid var(--ember);}
+  .price-tag{position:absolute;top:-13px;right:28px;background:var(--ember);color:#fff;font-size:11.5px;font-weight:700;padding:5px 14px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase;}
+  .price-card h3{font-size:19px;color:var(--forest);margin-bottom:6px;}
+  .price-card .amount{font-family:'Fraunces',serif;font-size:36px;color:var(--ink);margin:14px 0 4px;}
+  .price-card .amount sup{font-size:15px;color:#8a8371;font-family:'Inter',sans-serif;}
+  .price-card ul{list-style:none;margin:20px 0 26px;}
+  .price-card ul li{font-size:14.5px;color:#514c40;padding:7px 0;border-bottom:1px dashed #e6dfcd;display:flex;gap:8px;}
+  .price-card ul li::before{content:"◆";color:var(--ember);font-size:9px;margin-top:5px;}
+
+  /* GALLERY */
+  .gallery{background:var(--forest);}
+  .gallery .section-head h2{color:#fff;}
+  .gallery .section-head p{color:#c9c3b3;}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px;}
+  .gal-grid a{display:block;overflow:hidden;border-radius:12px;position:relative;}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:.4s ease;}
+  .gal-grid a:hover img{transform:scale(1.08);}
+  .gal-grid a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 50%);opacity:0;transition:.3s;}
+  .gal-grid a:hover::after{opacity:1;}
+  .gal-grid .tall{grid-row:span 2;}
+  .gal-cta{text-align:center;margin-top:40px;}
+
+  /* TESTIMONIAL */
+  .testimonial{background:var(--cream);text-align:center;}
+  .testimonial blockquote{font-family:'Fraunces',serif;font-size:clamp(24px,3.4vw,34px);font-style:italic;color:var(--forest);max-width:820px;margin:0 auto 24px;line-height:1.35;}
+  .testimonial .stars{color:var(--gold);font-size:20px;margin-bottom:22px;letter-spacing:4px;}
+  .testimonial cite{font-style:normal;color:#6b6455;font-size:14.5px;text-transform:uppercase;letter-spacing:.08em;}
+
+  /* CTA BANNER */
+  .cta-banner{
+    background:linear-gradient(120deg, var(--forest) 0%, #0f1a15 100%);color:#fff;text-align:center;padding:100px 0;
+    background-image:linear-gradient(180deg, rgba(15,24,20,.82), rgba(10,16,13,.92)), url('https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/903c8f1d-8980-47c2-b967-7d6fbeb03330/IMG_8328.jpeg?format=1500w');
+    background-size:cover;background-position:center;
+  }
+  .cta-banner h2{font-size:clamp(30px,4vw,46px);margin-bottom:18px;}
+  .cta-banner p{color:#d8d2c2;max-width:520px;margin:0 auto 34px;}
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  /* FOOTER */
+  footer{background:#0f1a15;color:#cfc9b8;padding:70px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
+  .foot-logo{font-family:'Fraunces',serif;font-size:22px;color:#fff;margin-bottom:14px;}
+  .foot-logo span{color:var(--gold);}
+  .foot-col h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;}
+  .foot-col ul{list-style:none;}
+  .foot-col li{margin-bottom:11px;font-size:14.5px;}
+  .foot-col a:hover{color:var(--gold);}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:26px;display:flex;justify-content:space-between;font-size:13px;color:#8a8371;flex-wrap:wrap;gap:10px;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(max-width:960px){
+    .about-grid,.feature-grid{grid-template-columns:1fr;}
+    .about-imgs{height:400px;margin-bottom:20px;}
+    .service-grid,.price-grid{grid-template-columns:1fr 1fr;}
+    .gal-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:680px){
+    .nav-links,.nav-phone{display:none;}
+    .burger{display:flex;}
+    .hero-badges{gap:18px;}
+    .service-grid,.price-grid{grid-template-columns:1fr;}
+    .gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:140px;}
+    .foot-grid{grid-template-columns:1fr;}
+    section{padding:74px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">EVERGREEN <span>SAUNA</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#community">Community Sessions</a></li>
+        <li><a href="#rentals">Private Rentals</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:+16579460507" class="nav-phone">📞 (657) 946-0507</a>
+        <a href="#contact" class="btn btn-primary" style="padding:11px 22px;">Book Now</a>
+        <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow" style="color:var(--gold);">Snohomish County · Index &amp; Mukilteo, WA</div>
+    <h1>Building <em>Sauna Culture</em> in Snohomish County</h1>
+    <p>An authentic, wood-fired sauna experience — mobile, Nordic-rooted, and built for real connection. Join a community session on the Skykomish River or bring the heat straight to your door.</p>
+    <div class="hero-actions">
+      <a href="#community" class="btn btn-primary">Book a Sauna Session</a>
+      <a href="#rentals" class="btn btn-ghost">Reserve a Private Sauna</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><b>1st</b><span>Mobile Sauna in the County</span></div>
+      <div class="hero-badge"><b>180–200°F</b><span>Finnish Wood-Fired Stove</span></div>
+      <div class="hero-badge"><b>90 min</b><span>Guided Community Sessions</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<div class="trust">
+  <div class="trust-row">
+    <span>Wood-Fired &amp; Nordic-Inspired</span>
+    <span>Mobile Delivery Across Snohomish County</span>
+    <span>Community Sessions at The Landing, Index WA</span>
+    <span>Private &amp; Business Rentals</span>
+    <span>Custom Builds &amp; Kit Assembly</span>
+    <span>Wood-Fired &amp; Nordic-Inspired</span>
+    <span>Mobile Delivery Across Snohomish County</span>
+    <span>Community Sessions at The Landing, Index WA</span>
+    <span>Private &amp; Business Rentals</span>
+    <span>Custom Builds &amp; Kit Assembly</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-imgs reveal">
+      <img class="img1" src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/6f97cbd9-ddaa-4f26-a956-2df951873398/IMG_8322.jpeg?format=1000w" alt="Evergreen Sauna wood-fired mobile sauna exterior">
+      <img class="img2" src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/81531fdc-dfa5-4e84-a291-69f75d31dee7/IMG_8321.jpeg?format=750w" alt="Interior of Evergreen Sauna">
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2 style="color:var(--forest);font-size:clamp(28px,3.6vw,38px);margin-bottom:20px;">More than heat — it's a space to slow down.</h2>
+      <p>Evergreen Sauna isn't just about heat — it's about connection. We built Snohomish County's first mobile wood-fired sauna to create space for reflection, conversation, and shared stillness, away from the noise of daily life.</p>
+      <p class="about-quote">"The highest quality and most authentic sauna experience — the Finnish wood-burning stove and temperature control are unlike anything else around."</p>
+      <p>Rooted in Nordic tradition, every session is guided, unhurried, and built around real community — whether you're joining us riverside in Index or hosting friends at home.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What We Offer</div>
+      <h2>Sauna, on your terms.</h2>
+      <p>From riverside community sessions to full custom builds, we bring authentic wood-fired sauna culture to Snohomish County.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🔥</div>
+        <h3>Community Sessions</h3>
+        <p>Join a guided 90-minute session at The Landing in Index, WA — riverside, wood-fired, and open to all.</p>
+        <div class="price">From $45 / person</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🚚</div>
+        <h3>Private Mobile Rentals</h3>
+        <p>We deliver a fully-equipped wood-fired sauna to your home, cabin, or event — setup and cleanup included.</p>
+        <div class="price">From $400</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏢</div>
+        <h3>Business &amp; Event Rentals</h3>
+        <p>Custom packages for wellness studios, hotels, resorts, spas, and corporate retreats, with a sauna master on-site.</p>
+        <div class="price">Custom Quote</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛠️</div>
+        <h3>Sauna Repair &amp; Maintenance</h3>
+        <p>Keep your existing sauna running at its best with expert inspection, repair, and upkeep.</p>
+        <div class="price">Get a Quote</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📐</div>
+        <h3>Custom Sauna Builds</h3>
+        <p>Design and construction support for a sauna built to your space, from concept through finished build.</p>
+        <div class="price">Get a Quote</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🤝</div>
+        <h3>Consulting &amp; Partnerships</h3>
+        <p>Bringing sauna culture to your business or venue? Let's talk about a partnership that fits.</p>
+        <div class="price">Let's Talk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="community">
+  <div class="wrap feature-grid">
+    <div class="feature-img reveal">
+      <img src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/927074b8-f237-45cf-a12e-545422915dd4/IMG_8324.jpeg?format=1500w" alt="Sauna on the River at The Landing, Index WA">
+      <div class="feature-pill"><b>The Landing</b><span>Index, WA — 5 min from downtown</span></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Community Sessions</div>
+      <h2 style="color:var(--forest);font-size:clamp(28px,3.6vw,38px);">Sauna on the River</h2>
+      <p style="color:#443f36;margin-top:14px;">An 800-pound Finnish-built stove, the Skykomish River steps away, and a group of strangers who leave as friends. This is sauna culture the way it's meant to be — unhurried and real.</p>
+      <ul class="feature-list">
+        <li>180–200°F, 90-minute sessions with 3–5 heat cycles</li>
+        <li>River plunge or cool air breaks between rounds</li>
+        <li>Self-service tea station &amp; essential oils</li>
+        <li>First-timers get full instruction — no experience needed</li>
+        <li>Groups of up to 8 · Private sessions up to 10</li>
+      </ul>
+      <div class="feature-price"><b>$45<span style="font-size:16px;">/person</span></b><span>90-Minute Community Session</span></div>
+      <br>
+      <a href="#contact" class="btn btn-dark">Reserve Your Spot</a>
+    </div>
+  </div>
+</section>
+
+<section class="rentals" id="rentals">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Private Rentals</div>
+      <h2 style="color:var(--forest);">Bring the sauna to you.</h2>
+      <p>We deliver, set up, fire it, and clean up — you and your guests just show up.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <h3>Private Session</h3>
+        <div class="amount">$320<sup>/90 min</sup></div>
+        <ul>
+          <li>Up to 10 guests</li>
+          <li>At The Landing, Index WA</li>
+          <li>Full instruction included</li>
+          <li>Veniks available on request</li>
+        </ul>
+        <a href="#contact" class="btn btn-dark" style="width:100%;justify-content:center;">Check Availability</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="price-tag">Most Booked</div>
+        <h3>Full Day / Overnight</h3>
+        <div class="amount">$400<sup>+</sup></div>
+        <ul>
+          <li>Delivered to your home or venue</li>
+          <li>Seats 8–10 guests</li>
+          <li>Firewood, bucket &amp; ladle included</li>
+          <li>Self-light or staff setup</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;background:var(--ember);">Book This Package</a>
+      </div>
+      <div class="price-card reveal">
+        <h3>Multi-Day (2+)</h3>
+        <div class="amount">$650<sup>+</sup></div>
+        <ul>
+          <li>Extended home or cabin rental</li>
+          <li>Ideal for retreats &amp; gatherings</li>
+          <li>Optional cold plunge add-on</li>
+          <li>Optional heated outdoor shower</li>
+        </ul>
+        <a href="#contact" class="btn btn-dark" style="width:100%;justify-content:center;">Check Availability</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Gallery</div>
+      <h2>A few moments by the fire.</h2>
+      <p style="color:#c9c3b3;">Follow <a href="https://instagram.com/evergreensauna" target="_blank" style="color:var(--gold);">@evergreensauna</a> to see where we'll be next.</p>
+    </div>
+    <div class="gal-grid">
+      <a href="#" class="tall reveal"><img src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/0d4d4b7e-b7a1-44be-b154-970d51221742/IMG_8332.jpg?format=750w" alt="Evergreen Sauna"></a>
+      <a href="#" class="reveal"><img src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/3764629f-fa81-48a8-a60b-d5ab9c40718e/IMG_8330.jpeg?format=750w" alt="Evergreen Sauna"></a>
+      <a href="#" class="reveal"><img src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/75f80557-901d-4528-8147-bd55415ad38e/IMG_8319.jpeg?format=750w" alt="Evergreen Sauna"></a>
+      <a href="#" class="tall reveal"><img src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/f81afe6e-1c55-4531-96d1-878b46fca487/IMG_8326.jpeg?format=750w" alt="Evergreen Sauna"></a>
+      <a href="#" class="reveal"><img src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/ae2d231c-bad7-4a23-86ce-8d22bdc3c9bb/IMG_8323.jpeg?format=750w" alt="Evergreen Sauna"></a>
+      <a href="#" class="reveal"><img src="https://images.squarespace-cdn.com/content/v1/6406c6cdc307b96b3a9ba19f/903c8f1d-8980-47c2-b967-7d6fbeb03330/IMG_8328.jpeg?format=750w" alt="Evergreen Sauna"></a>
+    </div>
+    <div class="gal-cta reveal">
+      <a href="#contact" class="btn btn-ghost" style="border-color:rgba(255,255,255,.4);">See Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="wrap">
+    <div class="stars reveal">★★★★★</div>
+    <blockquote class="reveal">"Hands down the highest quality and most authentic sauna experience I've had. The Finnish wood-burning stove and the way they control the heat is unlike anything else in the area."</blockquote>
+    <cite class="reveal">— Verified Guest, Sauna on the River</cite>
+  </div>
+</section>
+
+<section class="cta-banner" id="book">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;color:var(--gold);">Ready When You Are</div>
+    <h2>Let's build sauna culture together.</h2>
+    <p>Reach out to book a community session, reserve a private sauna, or talk through a custom build.</p>
+    <div class="cta-row">
+      <a href="tel:+16579460507" class="btn btn-primary">📞 (657) 946-0507</a>
+      <a href="mailto:info@evergreensauna.com" class="btn btn-ghost">✉️ Email Us</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">EVERGREEN <span>SAUNA</span></div>
+        <p style="max-width:280px;font-size:14.5px;">Building sauna culture in Snohomish County — one wood-fired session at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#community">Community Sessions</a></li>
+          <li><a href="#rentals">Private Rentals</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Business Rentals</a></li>
+          <li><a href="#services">Repair &amp; Maintenance</a></li>
+          <li><a href="#services">Custom Builds</a></li>
+          <li><a href="#services">Consulting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li><a href="tel:+16579460507">(657) 946-0507</a></li>
+          <li><a href="mailto:info@evergreensauna.com">info@evergreensauna.com</a></li>
+          <li><a href="https://instagram.com/evergreensauna" target="_blank">Instagram @evergreensauna</a></li>
+          <li><a href="https://facebook.com/evergreensauna" target="_blank">Facebook /evergreensauna</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Evergreen Sauna · Snohomish County, WA</span>
+      <span>Design concept prepared for review — not the live site</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const burger = document.querySelector('.burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.cssText = open ? '' : 'display:flex;position:fixed;top:70px;left:0;right:0;background:#182922;flex-direction:column;padding:26px 28px;gap:18px;';
+  });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
